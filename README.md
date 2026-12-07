@@ -1,13 +1,10 @@
-# 🌍 TripNest — Travel Planning & Trip Management Platform
+# 🌍 TravelPartner — Travel Planning & Trip Management Platform
 
 <div align="center">
 
-![TripNest Banner](https://img.shields.io/badge/TripNest-AI%20Powered%20Travel%20Platform-10b981?style=for-the-badge&logo=google-maps&logoColor=white)
+![TravelPartner Banner](https://img.shields.io/badge/TravelPartner-AI%20Powered%20Travel%20Platform-10b981?style=for-the-badge&logo=google-maps&logoColor=white)
 
 **Plan smarter. Travel better. Collaborate effortlessly.**
-
-[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-trip--nest--sand.vercel.app-10b981?style=for-the-badge)](https://trip-nest-sand.vercel.app)
-[![Backend API](https://img.shields.io/badge/⚙️_Backend_API-Render-46E3B7?style=for-the-badge)](https://tripnest-backend-4epj.onrender.com)
 
 ---
 
@@ -28,11 +25,7 @@
 
 | Service | Link |
 |---|---|
-| 🌐 **Live Application** | [https://trip-nest-sand.vercel.app](https://trip-nest-sand.vercel.app) |
-| ⚙️ **REST API** | [https://tripnest-backend-4epj.onrender.com](https://tripnest-backend-4epj.onrender.com) |
-| 📦 **GitHub** | [github.com/vadagammanikanta/TripNest](https://github.com/vadagammanikanta/TripNest) |
-
-> ⚠️ The backend is hosted on Render's free tier and may take ~30 seconds to wake up on the first request.
+| 📦 **GitHub** | [github.com/sindhugodson/travelpartner](https://github.com/sindhugodson/travelpartner) |
 
 ---
 
@@ -54,9 +47,9 @@
 
 ## 🎯 About
 
-**TripNest** is a full-stack travel planning and trip management web application built with **React.js** and **Spring Boot**. It enables travelers to plan trips, manage budgets, collaborate with friends, and get AI-powered travel guidance — all in one place.
+**TravelPartner** is a full-stack travel planning and trip management web application built with **React.js** and **Spring Boot**. It enables travelers to plan trips, manage budgets, collaborate with friends, and get AI-powered travel guidance — all in one place.
 
-### What TripNest does:
+### What TravelPartner does:
 - 🗺️ Plan trips with day-wise itineraries and activity scheduling
 - 💰 Track budgets and expenses across categories
 - 👥 Collaborate with friends and family on shared trip plans
@@ -165,13 +158,12 @@
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                    User's Browser                           │
-│        React SPA (Vercel CDN — trip-nest-sand.vercel.app)   │
+│                    React SPA                               │
 └──────────────────────┬──────────────────────────────────────┘
                        │  /api/* proxied via vercel.json
                        ▼
 ┌─────────────────────────────────────────────────────────────┐
-│         Spring Boot REST API (Render Free Tier)             │
-│          tripnest-backend-4epj.onrender.com                 │
+│                Spring Boot REST API                         │
 │  ├── Spring Security + JWT                                  │
 │  ├── Google OAuth2 endpoint                                 │
 │  ├── Spring Data JPA + Hibernate                            │
@@ -196,7 +188,7 @@ External APIs:
 ## 📁 Project Structure
 
 ```
-TripNest/
+TravelPartner/
 ├── tripnest/                              # Spring Boot Backend
 │   ├── src/main/java/com/tripnest/
 │   │   ├── controller/                   # REST API Controllers
@@ -268,8 +260,8 @@ TripNest/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/vadagammanikanta/TripNest.git
-cd TripNest
+git clone https://github.com/sindhugodson/travelpartner.git
+cd travelpartner
 
 # 2. Create a local environment file and replace every placeholder.
 #    Do not commit .env; .env.example is safe to copy.
@@ -359,7 +351,7 @@ Set-Location .\tripnest
 ```
 
 Set `DB_URL` explicitly when another application has configured a global
-`DB_URL`; use the TripNest PostgreSQL database, not another application's
+`DB_URL`; use the TravelPartner PostgreSQL database, not another application's
 database. In a second terminal, start the frontend:
 ```powershell
 Set-Location .\tripnest-frontend
@@ -394,7 +386,7 @@ or expose reset tokens.
 Run Ollama locally or on a trusted private network. The backend sends model
 requests to `OLLAMA_BASE_URL` (default `http://localhost:11434`) using
 `OLLAMA_MODEL` (default `qwen2.5:3b`). No provider API key or paid AI API is used.
-The browser sends AI/chat requests only to authenticated TripNest endpoints and
+The browser sends AI/chat requests only to authenticated TravelPartner endpoints and
 never contacts Ollama directly. The existing free Open-Meteo weather lookup
 remains browser-side. Connection and response timeouts are configurable.
 The Docker Compose example uses `http://host.docker.internal:11434` because
@@ -433,7 +425,6 @@ VITE_GOOGLE_CLIENT_ID=your_google_oauth_client_id
 Swagger UI is available when the backend is running:
 
 - **Local:** `http://localhost:8080/swagger-ui.html`
-- **Production:** `https://tripnest-backend-4epj.onrender.com/swagger-ui.html`
 
 A full **Postman collection** is included at the root:
 ```
@@ -464,17 +455,10 @@ TripNest.postman_collection.json
 
 ## 👨‍💻 Developer
 
-**V S S S Manikanta**
-
-[![GitHub](https://img.shields.io/badge/GitHub-vadagammanikanta-181717?style=flat&logo=github)](https://github.com/vadagammanikanta)
-
-- 🔗 **GitHub:** [github.com/vadagammanikanta](https://github.com/vadagammanikanta)
-- 🚀 **Live App:** [trip-nest-sand.vercel.app](https://trip-nest-sand.vercel.app)
-- 📦 **Repo:** [github.com/vadagammanikanta/TripNest](https://github.com/vadagammanikanta/TripNest)
+**Project repository:** [github.com/sindhugodson/travelpartner](https://github.com/sindhugodson/travelpartner)
 
 ---
 
 <div align="center">
-  <strong>Built with ❤️ by V S S S Manikanta</strong><br/><br/>
-  <a href="https://trip-nest-sand.vercel.app">🚀 Try TripNest Live →</a>
+  <strong>TravelPartner — Travel Planning &amp; Trip Management Platform</strong>
 </div>
