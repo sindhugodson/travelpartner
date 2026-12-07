@@ -1,0 +1,49 @@
+project:
+  scope_path: "."
+  loc: 12917
+  languages: [JavaScript, Java]
+  git: false
+  structure:
+    tripnest: "Spring Boot 3.2.5 / Java 21 backend with PostgreSQL, JPA, and Flyway"
+    tripnest-frontend: "React 18 JavaScript/JSX frontend using Vite, Leaflet, and React-Leaflet"
+    docker: "Container and environment configuration"
+  notes: "Existing full-stack TripNest application. Additive feature upgrade only; preserve existing frameworks, authentication, UI, and PostgreSQL data."
+
+assessment:
+  change_type: upgrade
+  rationale: |
+    The request adds an AI Travel Guide, destination discovery, interactive maps/routes,
+    editable itineraries, budget planning, and contextual chat to the existing React 18
+    and Spring Boot application. It explicitly prohibits framework replacement and
+    requires the current data stack and existing behavior to remain intact.
+  transformations:
+    - fromStack: "React 18 JavaScript/JSX with Vite"
+      fromStackVersion: "React 18"
+      toStack: "React 18 JavaScript/JSX with Vite"
+      toStackVersion: "React 18"
+    - fromStack: "Spring Boot / Java"
+      fromStackVersion: "Spring Boot 3.2.5 / Java 21"
+      toStack: "Spring Boot / Java"
+      toStackVersion: "Spring Boot 3.2.5 / Java 21"
+  grouping_needed: false
+  deep_planning: true
+
+progress_sync:
+  run_id: "2e1fae68-ffad-4252-a0aa-23d437ea2c36"
+  grouping_mode: none
+  execution_mode: undecided
+  plan_start_time: "2026-12-05T13:02:33Z"
+  plan_completed_time: null
+  execution_start_time: null
+  execution_completed_time: null
+  validation_start_time: null
+  validation_completed_time: null
+  total_phases: 1
+  completed_phases: 0
+  total_modules: 2
+  completed_modules: 0
+  total_tasks: 7
+  completed_tasks: 3
+  total_commits: 0
+  build_verified: false
+  test_verified: false

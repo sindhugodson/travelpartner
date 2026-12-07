@@ -1,0 +1,77 @@
+services:
+  # 1. PostgreSQL Database Service
+  db:
+    image: postgres:16
+    container_name: tripnest-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "${POSTGRES_ADMIN_PASSWORD:?Set POSTGRES_ADMIN_PASSWORD in .env}"
+      POSTGRES_DB: tripnest_db
+      DB_USERNAME: "${DB_USERNAME:?Set DB_USERNAME in .env}"
+      DB_PASSWORD: "${DB_PASSWORD:?Set DB_PASSWORD in .env}"
+    volumes:
+      - tripnest_postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/01-create-app-role.sql:/docker-entrypoint-initdb.d/01-create-app-role.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # 2. Spring Boot Backend Service
+  backend:
+    build:
+      context: ./tripnest
+      dockerfile: Dockerfile
+    container_name: tripnest-backend
+    restart: always
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/tripnest_db
+      DB_USERNAME: "${DB_USERNAME:?Set DB_USERNAME in .env}"
+      DB_PASSWORD: "${DB_PASSWORD:?Set DB_PASSWORD in .env}"
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+      TRIPNEST_JWT_SECRET: "${TRIPNEST_JWT_SECRET:?Set TRIPNEST_JWT_SECRET in .env}"
+      GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-3.5-flash-lite}"
+      GEMINI_CONNECT_TIMEOUT: "${GEMINI_CONNECT_TIMEOUT:-5s}"
+      GEMINI_READ_TIMEOUT: "${GEMINI_READ_TIMEOUT:-60s}"
+      OLLAMA_BASE_URL: "${OLLAMA_BASE_URL:-http://host.docker.internal:11434}"
+      OLLAMA_MODEL: "${OLLAMA_MODEL:-qwen2.5:3b}"
+      OLLAMA_CONNECT_TIMEOUT: "${OLLAMA_CONNECT_TIMEOUT:-5s}"
+      OLLAMA_READ_TIMEOUT: "${OLLAMA_READ_TIMEOUT:-120s}"
+      SMTP_HOST: "${SMTP_HOST:-}"
+      SMTP_PORT: "${SMTP_PORT:-587}"
+      SMTP_USERNAME: "${SMTP_USERNAME:-}"
+      SMTP_PASSWORD: "${SMTP_PASSWORD:-}"
+      SMTP_FROM: "${SMTP_FROM:-}"
+      TRIPNEST_FRONTEND_URL: "${TRIPNEST_FRONTEND_URL:?Set TRIPNEST_FRONTEND_URL in .env}"
+      TRIPNEST_UPLOAD_DIR: /uploads
+      SPRING_SERVLET_MULTIPART_MAX_FILE_SIZE: 10MB
+      SPRING_SERVLET_MULTIPART_MAX_REQUEST_SIZE: 15MB
+    volumes:
+      - uploads_data:/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # 3. React Frontend Service (served via Nginx)
+  frontend:
+    build:
+      context: ./tripnest-frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}"
+    container_name: tripnest-frontend
+    restart: always
+    ports:
+      # Expose directly on port 80 for production instead of 8081
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  tripnest_postgres_data:
+  uploads_data:
